@@ -1,8 +1,9 @@
 For development purposes, the steps are:
 
-1. Set up Google Cloud. See [here](https://github.com/creativecomputingcookbook/cwp-11ty/wiki/Development-Environment-Setup#google-firestore-setup). As an alternative you can also [install and login into the Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install).
-2. Set up the Firebase project.
-3. Clone the repository and perform standard steps.
+1. Get Node.js. LTS please.
+2. Set up Google Cloud. See [here](https://github.com/creativecomputingcookbook/cwp-11ty/wiki/Development-Environment-Setup#google-firestore-setup). As an alternative you can also [install and login into the Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install).
+3. Set up the Firebase project.
+4. Clone the repository and perform standard steps.
 
 ## Google Cloud
 
