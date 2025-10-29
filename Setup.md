@@ -12,7 +12,8 @@ For development purposes, the steps are:
 3. Enable Firestore and Cloud Run, if necessary. Try to navigate to the tabs and see if it prompts you anything. (I don't really remember how I did it because it was quite some time ago...)
 4. For the Cloud Run, create a new application based on the GitHub repository. This should set up a new CI.
 
-**Warning:** right now the Firestore collection names are hardcoded. They are `allowed-emails`, `ccc-rate-limits` (both for authentication), `cwp-pages`, `cwp-pages-staging` and `cwp-tags` (obvious).
+> [!WARNING]
+> Right now the Firestore collection names as well as image bucket names are hardcoded. The collections are `allowed-emails`, `ccc-rate-limits` (both for authentication), `cwp-pages`, `cwp-pages-staging` and `cwp-tags` (obvious). The buckets are `cwp-11ty` and `cwp-11ty-staging`.
 
 ## Firebase
 
