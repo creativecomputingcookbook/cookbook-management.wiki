@@ -1,6 +1,26 @@
 > [!WARNING]
 > Right now the Firestore collection names as well as image bucket names are hardcoded. The collections are `allowed-emails`, `ccc-rate-limits` (both for authentication), `cwp-pages`, `cwp-pages-staging` and `cwp-tags` (obvious). The buckets are `cwp-11ty` and `cwp-11ty-staging`.
 
+> [!NOTE]
+> I pretty much don't remember how service accounts were set up... The current setup looks like the following:
+>
+> <img width="726" height="185" alt="Screenshot 2025-11-26 at 01 16 26" src="https://github.com/user-attachments/assets/d4b92ac6-c9e5-43cb-81b7-f66a7b07da8a" />
+> 
+> Both accounts were automatically created. Roles of the first account:
+> 
+> <img width="261" height="601" alt="Screenshot 2025-11-26 at 01 19 49" src="https://github.com/user-attachments/assets/d73b5fe5-3907-4a60-8cb1-c9fab45aacc0" />
+> 
+> Roles of the second account:
+> 
+> <img width="278" height="502" alt="Screenshot 2025-11-26 at 01 18 34" src="https://github.com/user-attachments/assets/3ab7d832-a91a-47b7-b87d-79a56ee778e0" />
+>
+> You are not required to create service accounts (unless you want to have a fine-grained account for frontend development).
+>
+> To change permissions, look up "service accounts" in the search box, click the service account, then the "permissions" tab, finally "manage access."
+> 
+> When in doubt, use search engines.
+
+
 For development purposes, the steps are:
 
 1. Get Node.js. LTS please.
@@ -47,7 +67,7 @@ Then go into the database, then Import/Export, then import from the backup bucke
 6. Extract the service account email and the private key from the JSON, then fill in the remaining two environment variables in `.env.development`. **Do NOT commit them!!!** You do not need to do the same in `.env.production` if you're running in Google Cloud Run as there is a default service account specifically for running inside Google infrastructure.
 7. Enable authentication. Email/password is enough. Also enable password-less sign-in.
 8. Go to settings and [upgrade to Identity Platform](https://firebase.google.com/docs/auth#identity-platform) (because the blocking functions need it).
-9. For the authorized domains, add `localhost` and the domain assigned to the Cloud Run.
+9. For the authorized domains, add the domain assigned to the Cloud Run. For local development add `localhost`, but note that there are security considerations for this and you should not keep it there for too long.
 
 ## Development
 
